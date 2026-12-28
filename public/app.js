@@ -425,8 +425,8 @@ function initControls() {
     ['Android', (d) => !d.common && d.platform === 'android'],
     ['Desktop', (d) => d.platform === 'desktop'],
   ];
-  // Phones: "W × H — models · ~share"
-  const label = (d) => (d.tablet || d.platform === 'desktop' ? d.name : `${d.w} × ${d.h} — ${d.name}${d.share ? ` · ${d.share}` : ''}`);
+  // Phones: "W × H — models"
+  const label = (d) => (d.tablet || d.platform === 'desktop' ? d.name : `${d.w} × ${d.h} — ${d.name}`);
   els.device.innerHTML = groups
     .map(([name, test]) => `<optgroup label="${name}">${DEVICES.filter(test).map((d) => `<option value="${d.id}">${label(d)}</option>`).join('')}</optgroup>`)
     .join('');
